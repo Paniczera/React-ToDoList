@@ -1,4 +1,4 @@
-import { ChevronRightIcon, Trash2Icon } from "lucide-react";
+import { ChevronRightIcon, Trash2Icon, CheckIcon } from "lucide-react";
 import { useNavigate} from "react-router-dom";
 import Button from "./Button";
 
@@ -20,11 +20,12 @@ function Tasks({tasks, onTaskClick, onDeleteTaskClick}) {
                 
                 <button 
                     onClick={() => onTaskClick(task.id)} //utilizei uma arrowfunction como forma do onTaskClick captar o id da tarefa que está sendo clicada no momento. 
-                    className={`bg-green-700 text-left w-full text-white p-2 rounded-md truncate ${
+                    className={`bg-green-700 text-left  gap-2 items-center flex w-full text-white p-2 rounded-md truncate ${
                         task.isCompleted && "line-through"
                     }`}
                 >
-                    {task.title}
+                    {task.isCompleted && <CheckIcon />}
+                        {task.title}
                 </button>
                 
                 <Button onClick={() => onSeeDetailsClick(task) }>
